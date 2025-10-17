@@ -4,8 +4,8 @@ use axum::{
     Json,
 };
 use common::{Adaptor, Event};
-use rand::{rng, Rng};
 use rand::prelude::IndexedRandom;
+use rand::{rng, Rng};
 use regex::Regex;
 
 use crate::{

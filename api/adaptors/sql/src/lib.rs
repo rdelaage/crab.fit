@@ -5,7 +5,6 @@ use chrono::{DateTime, Utc};
 use common::{Adaptor, Event, Person, Stats};
 use entity::{event, person, stats};
 use migration::{Migrator, MigratorTrait};
-use strum_macros::Display;
 use sea_orm::{
     ActiveModelTrait,
     ActiveValue::{NotSet, Set},
@@ -13,6 +12,7 @@ use sea_orm::{
     TransactionError, TransactionTrait, TryIntoModel,
 };
 use serde_json::json;
+use strum_macros::Display;
 
 mod entity;
 mod migration;
