@@ -1,4 +1,4 @@
-[
+pub const ADJECTIVES: &[&str] = &[
   "Adorable",
   "Adventurous",
   "Aggressive",
@@ -198,4 +198,4 @@
   "Worrisome",
   "Zany",
   "Zealous"
-]
+];

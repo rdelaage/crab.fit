@@ -1,4 +1,4 @@
-[
+pub const CRABS: &[&str] = &[
   "American Horseshoe",
   "Atlantic Ghost",
   "Baja Elbow",
@@ -44,4 +44,4 @@
   "Tropical Mole",
   "Walking Rock",
   "Yellow Shore"
-]
+];

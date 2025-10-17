@@ -11,6 +11,7 @@ use regex::Regex;
 use crate::{
     errors::ApiError,
     payloads::{ApiResult, EventInput, EventResponse},
+    res::{adjectives::ADJECTIVES, crabs::CRABS},
     State,
 };
 
@@ -109,14 +110,10 @@ pub async fn create_event<A: Adaptor>(
 
 // Generate a random name based on an adjective and a crab species
 fn generate_name() -> String {
-    let adjectives: Vec<String> =
-        serde_json::from_slice(include_bytes!("../res/adjectives.json")).unwrap();
-    let crabs: Vec<String> = serde_json::from_slice(include_bytes!("../res/crabs.json")).unwrap();
-
     format!(
         "{} {} Crab",
-        adjectives.choose(&mut rng()).unwrap(),
-        crabs.choose(&mut rng()).unwrap()
+        ADJECTIVES.choose(&mut rng()).unwrap(),
+        CRABS.choose(&mut rng()).unwrap()
     )
 }
 

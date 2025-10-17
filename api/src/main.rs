@@ -24,6 +24,7 @@ mod adaptors;
 mod docs;
 mod errors;
 mod payloads;
+mod res;
 mod routes;
 
 pub struct ApiState<A> {
