@@ -4,11 +4,13 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-async-trait = "0.1.68"
+async-trait = "0.1.89"
 common = { path = "../../common" }
-sea-orm = { version = "0.11.3", features = [ "macros", "sqlx-mysql", "sqlx-postgres", "sqlx-sqlite", "runtime-tokio-native-tls" ] }
-serde = { version = "1.0.162", features = [ "derive" ] }
-async-std = { version = "1", features = ["attributes", "tokio1"] }
-sea-orm-migration = "0.11.0"
-serde_json = "1.0.96"
-chrono = "0.4.24"
+sea-orm = { version = "1.1.17", features = [ "macros", "sqlx-mysql", "sqlx-postgres", "sqlx-sqlite", "runtime-tokio-native-tls" ] }
+serde = { version = "1.0.228", features = [ "derive" ] }
+async-std = { version = "1.13.2", features = ["attributes", "tokio1"] }
+sea-orm-migration = "1.1.17"
+serde_json = "1.0.145"
+chrono = "0.4.42"
+strum = "0.27.2"
+strum_macros = "0.27.2"
