@@ -79,14 +79,14 @@ async fn main() {
         .route("/", get(get_root))
         .route("/stats", get(stats::get_stats))
         .route("/event", post(event::create_event))
-        .route("/event/:event_id", get(event::get_event))
-        .route("/event/:event_id/people", get(person::get_people))
+        .route("/event/{event_id}", get(event::get_event))
+        .route("/event/{event_id}/people", get(person::get_people))
         .route(
-            "/event/:event_id/people/:person_name",
+            "/event/{event_id}/people/{person_name}",
             get(person::get_person),
         )
         .route(
-            "/event/:event_id/people/:person_name",
+            "/event/{event_id}/people/{person_name}",
             patch(person::update_person),
         )
         .route("/tasks/cleanup", get(tasks::cleanup))
