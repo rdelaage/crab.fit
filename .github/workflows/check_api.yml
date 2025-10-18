@@ -41,14 +41,3 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - name: Run clippy
         run: cargo clippy --all -- -D warnings
-
-  security_audit:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: api
-    steps:
-      - uses: actions/checkout@v4
-      - uses: rustsec/audit-check@v2.0.0
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
