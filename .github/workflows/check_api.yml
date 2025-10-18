@@ -8,6 +8,7 @@ on:
   push:
     branches:
       - main
+      - next
     paths:
       - api/**
       - .github/workflows/check_api.yml
@@ -17,13 +18,37 @@ env:
   RUSTFLAGS: "-Dwarnings"
 
 jobs:
-  clippy:
+  fmt:
+    name: Rustfmt
     runs-on: ubuntu-latest
-
     defaults:
       run:
         working-directory: api
-
     steps:
-      - uses: actions/checkout@v3
-      - run: cargo clippy
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run Cargo Fmt
+        run: cargo fmt --all -- --check
+
+  clippy:
+    name: Clippy
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run clippy
+        run: cargo clippy --all -- -D warnings
+
+  security_audit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: rustsec/audit-check@v2.0.0
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
