@@ -5,7 +5,7 @@ use axum::{
 };
 use common::{Adaptor, Event};
 use rand::prelude::IndexedRandom;
-use rand::{rng, Rng};
+use rand::{rng, RngExt};
 use regex::Regex;
 
 use crate::{
