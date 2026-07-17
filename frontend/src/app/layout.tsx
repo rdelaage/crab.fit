@@ -7,13 +7,14 @@ import Settings from '/src/components/Settings/Settings'
 import TranslateDialog from '/src/components/TranslateDialog/TranslateDialog'
 import { fallbackLng } from '/src/i18n/options'
 import { useTranslation } from '/src/i18n/server'
+import { FRONTEND_BASE_URL } from '/src/config/frontend'
 
 import './global.css'
 
 const karla = Karla({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://crab.fit'),
+  metadataBase: new URL(FRONTEND_BASE_URL),
   title: {
     absolute: 'Crab Fit',
     template: '%s - Crab Fit',
